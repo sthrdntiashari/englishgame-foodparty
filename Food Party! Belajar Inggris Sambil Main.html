@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Food Party! Belajar Inggris Sambil Main</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg1:#bde8ff;--bg2:#fff1b8;--card:#ffffff;--ink:#2b2350;--soft:#6d6791;--pri:#ff6b4a;--ok:#2fbf71;--bad:#ef476f;--sun:#ffc93c;--chip:#eaf6ff;--line:#cfe3f3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg1:#14264a;--bg2:#2b1f45;--card:#222041;--ink:#fff7e6;--soft:#b9b3d9;--chip:#2d2c57;--line:#43407a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg1:#14264a;--bg2:#2b1f45;--card:#222041;--ink:#fff7e6;--soft:#b9b3d9;--chip:#2d2c57;--line:#43407a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:"Fredoka","Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--bg1),var(--bg2));background-color:var(--bg1);min-height:100vh;display:flex;justify-content:center;overflow-x:hidden}
+#app{width:100%;max-width:560px;padding:14px 14px 28px;display:flex;flex-direction:column;gap:12px}
+.top{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:14px;background:var(--chip);border-radius:9px;overflow:hidden;border:2px solid var(--line)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sun),var(--pri));border-radius:9px;transition:width .5s cubic-bezier(.3,1.4,.5,1)}
+.lvl{font-weight:700;font-size:15px;white-space:nowrap}
+.card{background:var(--card);border-radius:26px;padding:20px 16px;box-shadow:0 8px 0 var(--line);text-align:center}
+.mascot{display:flex;align-items:flex-end;gap:10px;justify-content:center}
+.pip{font-size:64px;line-height:1;animation:idle 2.4s ease-in-out infinite;display:inline-block}
+.pip.jump{animation:jump .6s}
+.pip.no{animation:shake .45s}
+.say{background:var(--card);border:3px solid var(--line);border-radius:20px 20px 20px 4px;padding:9px 14px;font-size:17px;font-weight:600;max-width:75%;text-align:left}
+h1{font-size:34px;margin:6px 0;line-height:1.1}
+h2{font-size:23px;margin:4px 0 10px}
+p{margin:6px 0;color:var(--soft);font-size:17px;line-height:1.4}
+.big{font-size:84px;line-height:1.1;display:inline-block}
+.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+.btn{font:inherit;font-weight:700;font-size:20px;color:#fff;background:var(--pri);border:0;border-radius:18px;padding:13px 26px;box-shadow:0 6px 0 #c24527;cursor:pointer;margin-top:10px;transition:transform .1s}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 #c24527}
+.btn:focus-visible,.opt:focus-visible,.item:focus-visible,.basket:focus-visible,.spk:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+.spk{font:inherit;font-size:30px;background:var(--sun);border:0;border-radius:50%;width:62px;height:62px;box-shadow:0 5px 0 #d79d12;cursor:pointer}
+.spk:active{transform:translateY(4px);box-shadow:0 1px 0 #d79d12}
+.opts{display:grid;gap:12px;margin-top:16px}
+.opts.g3{grid-template-columns:repeat(3,1fr)}
+.opt{font:inherit;font-weight:600;font-size:19px;color:var(--ink);background:var(--chip);border:3px solid var(--line);border-radius:20px;padding:14px 10px;cursor:pointer;box-shadow:0 5px 0 var(--line);transition:transform .1s}
+.opt:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.opt .e{font-size:50px;display:block}
+.opt.ok{background:var(--ok);border-color:var(--ok);color:#fff;animation:pop .5s}
+.opt.bad{background:var(--bad);border-color:var(--bad);color:#fff;animation:shake .45s}
+.opt.txt{text-align:left;line-height:1.3}
+.scene{font-size:46px;letter-spacing:4px;margin:6px 0}
+.cake{display:inline-block;animation:pass 2s ease-in-out infinite}
+.items{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
+.item{font:inherit;font-size:16px;font-weight:600;color:var(--ink);background:var(--chip);border:3px solid var(--line);border-radius:18px;padding:8px 12px;cursor:pointer;min-width:84px}
+.item .e{font-size:42px;display:block}
+.item.sel{border-color:var(--pri);background:var(--sun);transform:scale(1.1) rotate(-3deg)}
+.item.done{opacity:.0;pointer-events:none;transform:scale(.3);transition:.4s}
+.baskets{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.basket{font:inherit;color:var(--ink);background:var(--chip);border:4px dashed var(--line);border-radius:22px;padding:12px 6px;min-height:150px;cursor:pointer}
+.basket b{font-size:24px;display:block}
+.basket small{color:var(--soft);font-size:14px;display:block;margin-bottom:6px}
+.basket .in{font-size:34px;min-height:40px}
+.basket.hit{animation:pop .5s;border-color:var(--ok)}
+.basket.miss{animation:shake .45s;border-color:var(--bad)}
+.stars{font-size:54px;letter-spacing:6px}
+.stars span{display:inline-block;animation:pop .6s both}
+.cf{position:fixed;top:-40px;font-size:26px;pointer-events:none;z-index:9;animation:fall linear forwards}
+.mus{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:10;font:inherit;font-size:26px;width:56px;height:56px;border-radius:50%;border:3px solid var(--line);background:var(--card);box-shadow:0 5px 0 var(--line);cursor:pointer}
+.mus:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.mus:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+.mus.on span{display:inline-block;animation:idle 1s ease-in-out infinite}
+@keyframes idle{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+@keyframes jump{0%{transform:translateY(0)}40%{transform:translateY(-30px) scale(1.15)}100%{transform:translateY(0)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-7px)}80%{transform:translateX(7px)}}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+@keyframes pass{0%,100%{transform:translateX(-26px)}50%{transform:translateX(26px)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@keyframes slide{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+#stage{animation:slide .35s}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+@media (max-width:380px){.opts.g3{grid-template-columns:1fr 1fr}.big{font-size:70px}}
+</style>
+</head>
+<body>
+<button class="mus" id="mus" aria-label="Musik nyala atau mati"><span>🎵</span></button>
+<div id="app">
+  <div class="top" id="top" hidden><span class="lvl" id="lvl"></span><div class="bar"><i id="fill"></i></div></div>
+  <div class="mascot"><span class="pip" id="pip">🐿️</span><div class="say" id="say">Halo! Aku Pipi!</div></div>
+  <div class="card" id="stage"></div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const stage=$("#stage"),pip=$("#pip"),say=$("#say");
+let mistakes=0,level=0,step=0,total=0,done=0;
+const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+
+/* suara */
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.8;u.pitch=1.2;u.onstart=()=>duck(1);u.onend=u.onerror=()=>duck(0);speechSynthesis.speak(u)}catch(e){}}
+let ac;function tone(ok){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const f=ok?[660,880]:[220,170];f.forEach((hz,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=hz;o.type=ok?"triangle":"sawtooth";g.gain.value=.08;o.connect(g);g.connect(ac.destination);o.start(ac.currentTime+i*.12);o.stop(ac.currentTime+i*.12+.15)})}catch(e){}}
+
+/* musik latar ceria (dibuat langsung dengan WebAudio) */
+let mg,musicOn=true,timer=null,nextT=0,stp=0;
+const N=s=>261.63*Math.pow(2,s/12);
+const MEL=[[19,null,16,19,24,null,19,16],[21,null,24,21,16,null,19,16],[17,null,21,24,21,null,17,21],[19,null,23,19,14,null,19,23]];
+const ROOT=[-12,-15,-19,-17];
+function ctx(){ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(!mg){mg=ac.createGain();mg.gain.value=1;mg.connect(ac.destination)}return ac}
+function note(f,t,d,type,v){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(mg);o.start(t);o.stop(t+d+.05)}
+function hat(t){const b=ac.createBuffer(1,1200,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<1200;i++)d[i]=(Math.random()*2-1)*(1-i/1200);const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;g.gain.value=.025;s.connect(g);g.connect(mg);s.start(t)}
+function sched(){const e=.227;while(nextT<ac.currentTime+.4){const bar=Math.floor(stp/8)%4,i=stp%8,m=MEL[bar][i];
+  if(m!==null)note(N(m),nextT,e*1.6,"triangle",.07);
+  if(i==0||i==4)note(N(ROOT[bar]),nextT,e*1.8,"sine",.16);
+  if(i==2||i==6)note(N(ROOT[bar]+12),nextT,e*.8,"sine",.07);
+  if(i%2==1)hat(nextT);
+  nextT+=e;stp++}}
+function startMusic(){try{ctx();if(ac.state==="suspended")ac.resume();if(timer)return;nextT=ac.currentTime+.1;mg.gain.value=1;timer=setInterval(sched,120)}catch(e){}}
+function stopMusic(){clearInterval(timer);timer=null}
+function duck(on){try{if(mg&&musicOn)mg.gain.setTargetAtTime(on?.3:1,ac.currentTime,.1)}catch(e){}}
+$("#mus").onclick=()=>{musicOn=!musicOn;const b=$("#mus");b.classList.toggle("on",musicOn);b.firstChild.textContent=musicOn?"🎵":"🔇";if(musicOn)startMusic();else{stopMusic();if(mg)mg.gain.value=0}};
+document.addEventListener("visibilitychange",()=>{try{if(!ac)return;if(document.hidden)ac.suspend();else if(musicOn)ac.resume()}catch(e){}});
+
+/* mascot & efek */
+function mood(ok,msg){say.textContent=msg;pip.className="pip "+(ok?"jump":"no");void pip.offsetWidth;tone(ok);if(ok)burst(10)}
+function burst(n){const em=["⭐","🎉","✨","🍰","🍎","🧀"];for(let i=0;i<n;i++){const c=document.createElement("span");c.className="cf";c.textContent=em[i%em.length];c.style.left=Math.random()*95+"vw";c.style.animationDuration=(1.6+Math.random()*1.4)+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),3200)}}
+function progress(){$("#fill").style.width=(done/total*100)+"%"}
+function put(h){stage.style.animation="none";void stage.offsetWidth;stage.style.animation="";stage.innerHTML=h}
+
+/* pertanyaan pilihan ganda umum */
+function ask({head,visual,sound,opts,hint,okMsg}){
+  put(`<h2>${head}</h2>${visual||""}${sound?`<button class="spk" id="spk" aria-label="Dengarkan">🔊</button>`:""}<div class="opts ${opts[0].e?"g3":""}" id="o"></div>`);
+  if(sound){$("#spk").onclick=()=>speak(sound);setTimeout(()=>speak(sound),350)}
+  if(hint)say.textContent=hint;
+  shuffle(opts).forEach(op=>{const b=document.createElement("button");b.className="opt"+(op.e?"":" txt");b.innerHTML=op.e?`<span class="e">${op.e}</span>${op.t}`:op.t;
+    b.onclick=()=>{if(b.classList.contains("ok"))return;
+      if(op.ok){b.classList.add("ok");done++;progress();mood(true,okMsg||pick(["Hebat! 🎉","Betul sekali!","Kamu pintar!","Yeay! ⭐"]));speak(op.say||op.t.replace(/<[^>]+>/g,""));[...$("#o").children].forEach(x=>x.disabled=true);setTimeout(next,1700)}
+      else{b.classList.add("bad");mistakes++;mood(false,"Ayo coba lagi, kamu pasti bisa!")}};
+    $("#o").appendChild(b)})}
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+/* LEVEL 1: kata makanan */
+const foods=[["cheese","🧀"],["fruit","🍎"],["chicken","🍗"],["rice","🍚"],["salad","🥗"],["bread","🍞"]];
+function L1(i){const pool=shuffle(foods);const t=pool[0];
+  ask({head:"Dengar lalu pilih makanannya!",sound:t[0],hint:"Tekan 🔊 dan dengarkan ya!",
+   opts:pool.slice(0,3).map((f,k)=>({e:f[1],t:f[0],ok:k==0}))})}
+
+/* LEVEL 2: percakapan */
+const talk=[["Pass the cake, please.","Which one?",["Which one?","Thirsty.","Play the cake."]],
+ ["Which one?","The chocolate cake.",["The chocolate cake.","Hello yellow.","Run, please."]],
+ ["The chocolate cake.","Here. Help yourself.",["Here. Help yourself.","Why problem?","These carrot."]],
+ ["Here. Help yourself.","Thanks.",["Thanks.","Which one?","Pass the cake."]]];
+function L2(i){const q=talk[i];
+  ask({head:"Balas temanmu!",visual:`<div class="scene"><span>🧒</span><span class="cake">🍰</span><span>👧</span></div><div class="say" style="max-width:100%;text-align:center;margin:8px 0 0;border-radius:20px">“${q[0]}”</div>`,
+   sound:q[0],hint:"Dengarkan, lalu pilih jawaban yang cocok.",
+   opts:q[2].map(t=>({t:t,ok:t==q[1]}))})}
+
+/* LEVEL 3: likes / doesn't like */
+const likes=[["👧","She","She",["🥗","salad"],["🍗","chicken"]],["👦","He","He",["🍚","rice"],["🧀","cheese"]],["🐿️","It","It",["🍞","bread"],["🧀","cheese"]],["🐱","It","It",["🍗","chicken"],["🥗","salad"]]];
+function L3(i){const [ic,P,_,a,b]=likes[i];const wrongP=P=="She"?"He":"She";
+  const good=`${P} likes ${a[1]}. ${P} doesn’t like ${b[1]}.`;
+  ask({head:"Siapa suka apa?",visual:`<div class="scene">${ic} ❤️${a[0]} 💔${b[0]}</div>`,sound:good,hint:"❤️ = suka (likes), 💔 = tidak suka (doesn’t like)",
+   opts:[{t:good,ok:true},{t:`${P} likes ${b[1]}. ${P} doesn’t like ${a[1]}.`},{t:`${wrongP=="She"&&P=="It"?"She":wrongP} doesn’t like ${a[1]}. ${P} likes ${b[1]}.`}],okMsg:"Kamu paham likes & doesn’t like! 🎉"})}
+
+/* LEVEL 4: phonics short o / long o */
+const sounds=[["sock","🧦","s"],["pot","🍲","s"],["hop","🐸","s"],["rope","🪢","l"],["toast","🍞","l"],["elbow","💪","l"]];
+let sel=null,left=0;
+function L4(){left=6;sel=null;
+  put(`<h2>Pilih benda, lalu masukkan ke keranjang bunyi o-nya!</h2>
+  <div class="items" id="items"></div>
+  <div class="baskets"><button class="basket" data-k="s"><b>short o</b><small>seperti “sock”</small><div class="in" id="in-s"></div></button><button class="basket" data-k="l"><b>long o</b><small>seperti “rope”</small><div class="in" id="in-l"></div></button></div>`);
+  say.textContent="Tekan benda untuk mendengar bunyinya!";
+  shuffle(sounds).forEach(w=>{const b=document.createElement("button");b.className="item";b.innerHTML=`<span class="e">${w[1]}</span>${w[0]}`;
+    b.onclick=()=>{document.querySelectorAll(".item").forEach(x=>x.classList.remove("sel"));sel=w;b.classList.add("sel");b._w=w;b.id="cur";speak(w[0])};$("#items").appendChild(b)});
+  document.querySelectorAll(".basket").forEach(bk=>bk.onclick=()=>{
+    if(!sel){say.textContent="Pilih bendanya dulu ya 👆";return}
+    const cur=$("#cur");
+    if(sel[2]==bk.dataset.k){bk.classList.add("hit");setTimeout(()=>bk.classList.remove("hit"),500);$("#in-"+bk.dataset.k).textContent+=sel[1];cur.classList.add("done");cur.removeAttribute("id");done++;progress();left--;mood(true,pick(["Tepat!","Bunyinya cocok! ⭐","Mantap!"]));sel=null;if(!left)setTimeout(next,1400)}
+    else{bk.classList.add("miss");setTimeout(()=>bk.classList.remove("miss"),500);mistakes++;mood(false,"Hmm, dengarkan lagi bunyinya ya 👂");speak(sel[0])}})}
+
+/* alur permainan */
+const levels=[
+ {n:"Level 1: Kata Makanan",c:4,f:L1,intro:"Kita kenalan dengan makanan dulu. Dengar kata Inggrisnya, lalu pilih gambarnya!"},
+ {n:"Level 2: Pesta Kue",c:4,f:L2,intro:"Ayo ngobrol di pesta kue! Balas ucapan temanmu dengan benar."},
+ {n:"Level 3: Suka atau Tidak",c:4,f:L3,intro:"Pilih kalimat yang cocok dengan gambar: likes atau doesn’t like."},
+ {n:"Level 4: Bunyi O",c:6,f:L4,intro:"Terakhir! Pisahkan benda berbunyi o pendek dan o panjang."}];
+total=levels.reduce((s,l)=>s+l.c,0);
+
+function start(){mistakes=0;level=0;step=0;done=0;$("#top").hidden=false;progress();intro()}
+function intro(){const l=levels[level];$("#lvl").textContent=l.n.split(":")[0];say.textContent="Siap? Ayo mulai!";
+  put(`<div class="big pop">${["🧀","🍰","🥗","🧦"][level]}</div><h2>${l.n}</h2><p>${l.intro}</p><button class="btn" id="go">Main!</button>`);$("#go").onclick=()=>{step=0;next(true)}}
+function next(first){if(!first)step++;const l=levels[level];
+  if(l.f===L4){if(first)L4();else{level++;level<levels.length?intro():finish()}return}
+  if(step>=l.c){level++;level<levels.length?(burst(18),intro()):finish()}else l.f(step)}
+function finish(){$("#top").hidden=true;const s=mistakes<=2?3:mistakes<=6?2:1;burst(40);tone(true);
+  say.textContent="Kamu hebat sekali! Great job!";speak("Great job!");
+  put(`<h1>🏆 Great job!</h1><div class="stars">${[0,1,2].map(i=>`<span style="animation-delay:${i*.25}s">${i<s?"⭐":"☆"}</span>`).join("")}</div><p>Kamu sudah belajar:<br>🧀 nama makanan &nbsp;🍰 “Pass the cake, please.”<br>🥗 likes &amp; doesn’t like &nbsp;🧦 bunyi o</p><button class="btn" id="again">Main lagi</button>`);
+  $("#again").onclick=start}
+
+put(`<h1>🍰 Food Party!</h1><div class="big pop">🥗🍞🍗</div><p>Belajar Inggris sambil main.<br>Hanya sekitar 10 menit, ayo mulai!</p><button class="btn" id="st">Mulai</button>`);
+$("#st").onclick=()=>{startMusic();$("#mus").classList.add("on");tone(true);start()};
+</script>
+</body>
+</html>
